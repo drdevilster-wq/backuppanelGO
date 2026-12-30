@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Диски · Backup Panel</title>
+  <link rel="stylesheet" href="/static/panel.css">
+  <script defer src="/static/disks.js"></script>
+</head>
+<body>
+  <main class="disks">
+    <nav aria-label="Разделы панели">
+      <a href="/">Задания</a>
+      <a href="/disks" aria-current="page">Диски</a>
+      <small>Backup Panel · 0.9 beta</small>
+    </nav>
+    <header>
+      <h1>Диски</h1>
+      <button id="refresh">Обновить</button>
+    </header>
+    <div role="alert"></div>
+    <section aria-label="Диски">
+      <table>
+        <thead><tr><th>Устройство и UUID</th><th>Системная метка</th><th>Размер</th><th>Свободно</th><th>Точка монтирования</th><th>Состояние</th><th>Действие</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p role="status">Загрузка дисков…</p>
+    </section>
+    <footer>Поддерживаются только несистемные диски с единственным разделом ext4 на 100% доступного объёма диска.
+      Панель монтирует диски временно и не изменяет fstab.</footer>
+  </main>
+  <dialog aria-labelledby="title">
+    <form>
+      <h2 id="title"></h2>
+      <div id="device"></div>
+      <fieldset>
+        <label>Точка монтирования<select id="points"></select></label>
+        <label id="new">Новая папка в /mnt/
+          <input required maxlength="80" pattern="[a-zA-Z0-9_\-][a-zA-Z0-9_.\-]*" placeholder="cold" autocomplete="off">
+        </label>
+        <small>Латинские буквы, цифры, дефис, точка и подчёркивание. После отмонтирования папка останется.</small>
+      </fieldset>
+      <div id="warning"></div>
+      <div class="buttons">
+        <button type="button" id="cancel">Отмена</button>
+        <button type="submit"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

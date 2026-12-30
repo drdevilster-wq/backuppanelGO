@@ -1,0 +1,19 @@
+[Unit]
+Description=Backup Panel
+Wants=network-online.target
+After=network-online.target local-fs.target
+
+[Service]
+Type=exec
+User=root
+WorkingDirectory=/opt/backup-panel
+ExecStart=/opt/backup-panel/backup-panel
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+UMask=0077
+KillMode=mixed
+TimeoutStopSec=45s
+Restart=on-abnormal
+RestartSec=10s
+
+[Install]
+WantedBy=multi-user.target

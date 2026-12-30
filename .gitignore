@@ -1,0 +1,12 @@
+config.json
+config.json.bak
+.env
+*.log
+*.log.*
+/bin/
+/backup-panel
+*.exe
+
+/.playwright-mcp/
+*.test
+.config-*.tmp

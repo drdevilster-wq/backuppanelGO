@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Задания · Backup Panel</title>
+  <link rel="stylesheet" href="/static/panel.css">
+  <link rel="stylesheet" href="/static/editor.css">
+  <script defer src="/static/panel.js"></script>
+  <script defer src="/static/editor.js"></script>
+</head>
+<body>
+  <main class="jobs">
+    <nav aria-label="Разделы панели">
+      <a href="/" aria-current="page">Задания</a>
+      <a href="/disks">Диски</a>
+      <button class="link" id="journal">Журнал</button>
+      <small>Backup Panel · 0.9 beta</small>
+    </nav>
+    <div id="notice" role="alert"></div>
+    <div id="editor" hidden>
+      <form autocomplete="off">
+        <header><h1 id="editor-title">Новое задание</h1><span id="job-id"></span></header>
+        <div class="topline">
+          <label>Название задания<input name="title" aria-describedby="name-help" maxlength="64" required placeholder="Например, Бухгалтерия"><small id="name-help">До 64 символов · буквы, цифры, пробел, точка, дефис и подчёркивание</small></label>
+          <label>Режим<select name="mode"><option value="manual">Ручное зеркало</option><option value="scheduled">По расписанию</option></select></label>
+        </div>
+        <div class="sides">
+          <fieldset id="src">
+            <h2>Источник</h2>
+            <div class="pair">
+              <label>Протокол<select name="protocol"><option value="ssh">SSH</option><option value="smb">SMB</option></select></label>
+              <label>IPv4<input name="host" required placeholder="192.168.1.10" inputmode="decimal"></label>
+              <label>Логин<input name="login" required autocomplete="off"></label>
+              <label>Пароль<input name="password" type="password" autocomplete="new-password"></label>
+              <label>Порт SSH<input name="port" type="number" min="1" max="65535" value="22" required></label>
+              <label hidden>Имя шары<input name="share" required disabled></label>
+              <label>Путь<input name="path" required placeholder="/srv/data"></label>
+            </div>
+            <small id="credentials"></small>
+            <div id="source-change"></div>
+            <div class="check"><button type="button" id="preview">Проверить</button><span id="src-state" aria-live="polite"></span></div>
+            <ul id="entries"></ul>
+          </fieldset>
+          <fieldset id="dst">
+            <h2>Хранилище</h2>
+            <label>Смонтированный диск<select name="disk" required></select></label>
+            <small id="disk-info"></small>
+            <div class="pair">
+              <label>Каталог<select name="kind"><option value="new">Создать новый</option><option value="existing">Выбрать существующий</option></select></label>
+              <label>Имя папки<input name="folder" required placeholder="accounting"></label>
+              <label hidden>Выбор папки<select name="existing" required disabled></select></label>
+            </div>
+            <output id="destination"></output>
+            <small id="policy"></small>
+            <div class="check"><button type="button" id="verify">Проверить</button><span id="dst-state" aria-live="polite"></span></div>
+          </fieldset>
+        </div>
+        <fieldset id="timing" disabled hidden>
+          <h2>Расписание · UTC</h2>
+          <div class="rule">
+            <label>Повторять<select name="frequency"><option value="daily">Ежедневно</option><option value="weekly">Еженедельно</option></select></label>
+            <label>День недели<select name="weekday"></select></label>
+            <label>Время UTC<input type="time" name="clock" required value="03:00"></label>
+            <label class="toggle"><input type="checkbox" name="enabled" checked>Расписание включено</label>
+          </div>
+        </fieldset>
+        <div id="form-error" role="alert"></div>
+        <div class="buttons">
+          <button type="button" id="delete" hidden>Удалить</button>
+          <button type="button" id="cancel">Отмена</button>
+          <button class="primary" id="save" disabled>Создать</button>
+        </div>
+      </form>
+    </div>
+    <div id="overview">
+    <header>
+      <h1>Панель копирования</h1>
+      <span id="activity" aria-live="polite">…</span>
+      <button id="refresh">Обновить</button>
+      <button id="create" class="primary">Добавить задание</button>
+    </header>
+    <section aria-label="Задания">
+      <table id="jobs">
+        <thead><tr><th>Задание</th><th>Источник</th><th>Назначение</th><th>Расписание · UTC</th><th>Статус</th><th>Последняя успешная синхронизация · UTC</th><th>Действия</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p role="status">Загрузка заданий…</p>
+    </section>
+    <footer><a href="/disks">Управление дисками</a></footer>
+    </div>
+    <dialog aria-labelledby="detail-title">
+      <h2 id="detail-title"></h2>
+      <div id="detail"></div>
+      <form method="dialog" class="buttons"><button>Закрыть</button></form>
+    </dialog>
+    <template id="actions">
+      <button class="play" title="Запустить" aria-label="Запустить">▶</button>
+      <button class="edit">Изменить</button>
+      <button class="size" title="Рассчитать размер" aria-label="Рассчитать размер">⚠</button>
+      <button class="compare" title="Сравнить содержимое файлов" aria-label="Сравнить содержимое файлов">🔍</button>
+    </template>
+  </main>
+</body>
+</html>
